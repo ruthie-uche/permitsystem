@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Permit Monitor Login</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/auth.js" defer></script>
+</head>
+<body>
+
+<header>
+  <h1>Permit Monitor System</h1>
+  <img src="./images.png" alt="Logo">
+</header>
+
+<div class="container">
+  <div class="card" style="max-width:400px;margin:auto;">
+    <h2>Login</h2>
+    <input id="userId" placeholder="User ID">
+    <input id="password" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<div class="address">
+  <p>&copy;2026 Permit Monitor | All Rights Reserved</p>
+  <p>No.4 City Street, Kaduna State P.M.B 1234</p>
+  <p>+234 08012345678</p>
+</div>
+
+
+<script>
+  if (!localStorage.getItem("initialized")) {
+    localStorage.setItem("user", JSON.stringify({
+      id: "USR001",
+      name: "Demo User",
+      permitNumber: "PMT-2024-001"
+    }));
+
+    localStorage.setItem("permit", JSON.stringify({
+      permitNumber: "PMT-2024-001",
+      expiryDate: "2026-02-10",
+      status: "expiring"
+    }));
+
+    localStorage.setItem("payments", JSON.stringify([]));
+    localStorage.setItem("initialized", "true");
+  }
+</script>
+
+</body>
+</html>
